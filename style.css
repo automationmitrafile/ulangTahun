@@ -1,0 +1,820 @@
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');   
+   
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      overflow: hidden;
+    }
+
+    .page {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      pointer-events: none;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* =========================
+       LOADING
+    ========================= */
+
+    #loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff5f8, #ffe4ed);
+      z-index: 100;
+    }
+
+    .loading-content {
+      text-align: center;
+    }
+
+    .flower {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: auto;
+      animation: flowerRotate 5s linear infinite;
+    }
+
+    .petal {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: #ff8fab;
+      border-radius: 50%;
+      left: 36px;
+      top: 36px;
+      transform-origin: 24px 24px;
+    }
+
+    .petal:nth-child(1) {
+      transform: translateY(-30px);
+    }
+
+    .petal:nth-child(2) {
+      transform: rotate(72deg) translateY(-30px);
+    }
+
+    .petal:nth-child(3) {
+      transform: rotate(144deg) translateY(-30px);
+    }
+
+    .petal:nth-child(4) {
+      transform: rotate(216deg) translateY(-30px);
+    }
+
+    .petal:nth-child(5) {
+      transform: rotate(288deg) translateY(-30px);
+    }
+
+    .flower-center {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      left: 39px;
+      top: 39px;
+      background: #ff4f81;
+      border-radius: 50%;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 22px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes flowerRotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    .loading-title {
+      margin-top: 25px;
+      color: #d94f7c;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .loading-subtitle {
+      margin-top: 8px;
+      color: #a66a7c;
+      font-size: 15px;
+    }
+
+    .dots {
+      margin-top: 15px;
+    }
+
+    .dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 3px;
+      background: #ff7096;
+      border-radius: 50%;
+      animation: dot 1.2s infinite;
+    }
+
+    .dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dot {
+      0%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-5px);
+      }
+    }
+
+    /* =========================
+       KELOPAK JATUH
+    ========================= */
+
+    .petals-fall {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fall {
+      position: absolute;
+      top: -30px;
+      color: #ff8fab;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    .fall:nth-child(1) {
+      left: 10%;
+      animation-duration: 5s;
+    }
+
+    .fall:nth-child(2) {
+      left: 25%;
+      animation-duration: 7s;
+      animation-delay: 1s;
+    }
+
+    .fall:nth-child(3) {
+      left: 45%;
+      animation-duration: 6s;
+      animation-delay: 2s;
+    }
+
+    .fall:nth-child(4) {
+      left: 65%;
+      animation-duration: 8s;
+      animation-delay: 0.5s;
+    }
+
+    .fall:nth-child(5) {
+      left: 80%;
+      animation-duration: 6s;
+      animation-delay: 1.5s;
+    }
+
+    .fall:nth-child(6) {
+      left: 92%;
+      animation-duration: 7s;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       LOGIN
+    ========================= */
+
+    #login {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef4f1;
+      padding: 20px;
+    }
+
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 320px;
+      padding: 30px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 10px;
+      color: #6f002b;
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .login-box p {
+      color: #64748b;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #dce5e2;
+      border-radius: 100px;
+      font-size: 24px;
+      text-align: center;
+      letter-spacing: 8px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .pin-input:focus {
+      border-color: #8f0043;
+    }
+
+    .login-button {
+      width: 50%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 100px;
+      background: #bd557d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .login-button:hover {
+      background: #a9446b;
+      transform: scale(1.05);
+    }
+
+    .login-button:active {
+      transform: scale(0.95);
+    }
+
+    .error {
+      margin-top: 15px;
+      color: #e05252;
+      display: none;
+      font-size: 14px;
+    }
+
+    .error.show {
+      display: block;
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      75% {
+        transform: translateX(-5px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    /* =========================
+       HOME
+    ========================= */
+
+    #home {
+      position: relative;
+      background-color: #515151;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      padding: 20px;
+
+      overflow: hidden;
+    }
+
+    /* Background image */
+    #home::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background-image: url(img/1.jpeg);
+      background-size: cover;
+      background-position: center;
+
+      opacity: 0.3;
+
+      z-index: 0;
+    }
+
+    /* Isi tetap normal */
+    #home > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .birthday {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 1920px;
+    }
+
+    .birthday r {
+      color: #d94f7c;
+      font-size: 45px;
+      font-weight: 800;
+      font-family: "Fredoka", sans-serif;
+      text-shadow: 1px 1px 0.2px #f1f1f1;
+    }
+
+    .birthday r1 {
+      color: #4fc4d9;
+      font-style: italic;
+    }
+
+    .birthday e {
+      margin-top: 15px;
+      color: #d4d4d4;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 2px 2px 10px #777;
+      font-style: italic;
+    }
+
+    .birthday e1 {
+      margin-top: 15px;
+      color: #d4d4d4;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 2px 2px 10px #777;
+    }
+
+    .garis {
+        background-color: #77777786;
+        border-radius: 100px;
+        margin-top: 10px;
+        height: 0.3vh;
+        width: 20vw;
+    }
+
+    .birthday q {
+      margin-top: 15px;
+      color: #d4d4d4;
+      font-size: 11px;
+      font-weight: 600;
+      text-shadow: 2px 2px 10px #777;
+      font-style: italic;
+    }
+
+/* =========================
+   ANIMASI GAMBAR
+========================= */
+
+.amplop {
+    background-image: url(img/onah.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 20%;
+    aspect-ratio: 1;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* Gambar naik turun perlahan */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 500px) {
+      .loading-title {
+        font-size: 21px;
+      }
+
+      .birthday h1 {
+        font-size: 34px;
+      }
+
+      .birthday p {
+        font-size: 16px;
+      }
+
+      .login-box {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+
+    .sliderPindah {
+    position: relative;
+    width: 280px;
+    height: 55px;
+
+    margin-top: 30px;
+    padding: 5px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d94f7c55;
+    border-radius: 100px;
+
+    background: rgba(255, 255, 255, 0.5);
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    user-select: none;
+    touch-action: none;
+
+    backdrop-filter: blur(5px);
+}
+
+.sliderPindah span {
+    position: absolute;
+
+    width: 100%;
+    left: 0;
+
+    text-align: center;
+
+    color: #d94f7c;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    pointer-events: none;
+}
+
+.sliderIcon {
+    position: absolute;
+
+    left: 5px;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: #d94f7c;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+    cursor: grab;
+
+    z-index: 2;
+
+    box-shadow: 0 4px 12px rgba(217, 79, 124, 0.3);
+}
+
+.sliderIcon:active {
+    cursor: grabbing;
+}
+
+
+/* =========================
+   UCAPAN
+========================= */
+
+#ucapan {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* =========================
+   CONTAINER UCAPAN
+========================= */
+
+.ucapanContainer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #f5f5f5;
+
+  width: 100%;
+  height: 100vh;
+
+  background-color: #6f002b;
+
+  font-family: "Gloria Hallelujah", cursive;
+}
+
+
+/* =========================
+   GAMBAR
+========================= */
+
+.gambar1 {
+  width: 50vw;
+  max-width: 250px;
+
+  aspect-ratio: 1;
+
+  background-image: url("img/onah.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* =========================
+   TULISAN
+========================= */
+
+.tulisanBox {
+  padding: 10px;
+  display: flex;
+  width: 100%;
+}
+
+.tulisan {
+  width: 100%;
+
+  font-size: 11px;
+  line-height: 1.7;
+
+  text-align: justify;
+}
+
+.tulisan p {
+  margin-bottom: 15px;
+}
+
+
+/* =========================
+   BALON
+========================= */
+
+.balon-container {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.balon {
+  position: absolute;
+
+  bottom: -80px;
+
+  font-size: 40px;
+
+  animation: balonNaik 10s linear infinite;
+}
+
+
+/* posisi balon */
+
+.balon1 {
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.balon2 {
+  left: 25%;
+  animation-delay: 3s;
+}
+
+.balon3 {
+  left: 50%;
+  animation-delay: 1s;
+}
+
+.balon4 {
+  left: 75%;
+  animation-delay: 5s;
+}
+
+.balon5 {
+  left: 90%;
+  animation-delay: 2s;
+}
+
+
+/* animasi balon */
+
+@keyframes balonNaik {
+
+  0% {
+    transform: translateY(0) rotate(-5deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-55vh) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(-120vh) rotate(-5deg);
+    opacity: 0;
+  }
+
+}
+
+
+/* =========================
+   BUNGA JATUH
+========================= */
+
+.bunga-container {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.bunga {
+  position: absolute;
+
+  top: -40px;
+
+  font-size: 20px;
+
+  animation: bungaJatuh 8s linear infinite;
+}
+
+
+/* posisi bunga */
+
+.bunga1 {
+  left: 5%;
+}
+
+.bunga2 {
+  left: 20%;
+  animation-delay: 2s;
+}
+
+.bunga3 {
+  left: 35%;
+  animation-delay: 4s;
+}
+
+.bunga4 {
+  left: 50%;
+  animation-delay: 1s;
+}
+
+.bunga5 {
+  left: 65%;
+  animation-delay: 3s;
+}
+
+.bunga6 {
+  left: 80%;
+  animation-delay: 5s;
+}
+
+.bunga7 {
+  left: 95%;
+  animation-delay: 6s;
+}
+
+
+/* animasi bunga */
+
+@keyframes bungaJatuh {
+
+  0% {
+    transform:
+      translateY(-50px)
+      translateX(0)
+      rotate(0deg);
+
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  50% {
+    transform:
+      translateY(50vh)
+      translateX(30px)
+      rotate(180deg);
+  }
+
+  100% {
+    transform:
+      translateY(110vh)
+      translateX(-20px)
+      rotate(360deg);
+
+    opacity: 0;
+  }
+
+}
